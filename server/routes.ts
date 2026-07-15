@@ -122,5 +122,28 @@ export async function registerRoutes(
     res.json(traces.map((t) => ({ ...t, hops: JSON.parse(t.hops) })));
   });
 
+  app.get("/api/audit/export.csv", async (_req, res) => {
+    const decisions = await storage.listDecisions();
+    const header = ["audit_ref", "timestamp", "event_type", "description", "entry_point", "routed_by", "executed_by", "final_authority", "outcome", "reason", "latency_ms"];
+    const escape = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const rows = decisions.map((d) => [
+      `AUD-${String(d.id).padStart(6, "0")}`,
+      d.createdAt,
+      d.eventType,
+      d.description,
+      d.entryPoint,
+      d.routedBy,
+      d.executedBy,
+      d.finalAuthority,
+      d.outcome,
+      d.reason,
+      String(d.latencyMs),
+    ].map(escape).join(","));
+    const csv = [header.join(","), ...rows].join("\n");
+    res.setHeader("Content-Type", "text/csv");
+    res.setHeader("Content-Disposition", "attachment; filename=bbmeds-audit-trail.csv");
+    res.send(csv);
+  });
+
   return httpServer;
 }

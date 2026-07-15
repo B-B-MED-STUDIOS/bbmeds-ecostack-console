@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import StackMap from "@/components/StackMap";
 import GovernanceSimulator from "@/components/GovernanceSimulator";
 import TelecomPanel from "@/components/TelecomPanel";
+import EnterpriseDashboard from "@/components/EnterpriseDashboard";
 import { Moon, Sun } from "lucide-react";
 
 function Logo({ className }: { className?: string }) {
@@ -99,12 +100,18 @@ export default function Console() {
               <TabsTrigger value="telecom" data-testid="tab-telecom">
                 Telecom (OZ7 vs SS7)
               </TabsTrigger>
+              <TabsTrigger value="enterprise" data-testid="tab-enterprise">
+                Enterprise dashboard
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="governance" className="pt-4">
               <GovernanceSimulator />
             </TabsContent>
             <TabsContent value="telecom" className="pt-4">
               <TelecomPanel />
+            </TabsContent>
+            <TabsContent value="enterprise" className="pt-4">
+              <EnterpriseDashboard />
             </TabsContent>
           </Tabs>
         </section>
